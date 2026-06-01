@@ -1,0 +1,183 @@
+
+import React, { useState } from \"react\";
+import { Card, CardContent } from \"@/components/ui/card\";
+import { Button } from \"@/components/ui/button\";
+
+const categories = [
+  \"Reading\",
+  \"Writing\",
+  \"Communication\",
+  \"Organization\",
+  \"Behavior\",
+];
+
+const tools = {
+  Reading: [
+    {
+      name: \"Reading Guide Strip\",
+      desc: \"Highlights one line of text at a time to support tracking.\",
+      udl: \"Supports Representation & Engagement\",
+    },
+    {
+      name: \"Highlighters\",
+      desc: \"Helps identify key information and main ideas.\",
+      udl: \"Supports Representation\",
+    },
+  ],
+  Writing: [
+    {
+      name: \"Graphic Organizer\",
+      desc: \"Helps structure ideas before writing.\",
+      udl: \"Supports Action & Expression\",
+    },
+    {
+      name: \"Pencil Grip\",
+      desc: \"Improves hand positioning and comfort for writing.\",
+      udl: \"Supports Action & Expression\",
+    },
+  ],
+  Communication: [
+    {
+      name: \"Communication Board\",
+      desc: \"Uses symbols/pictures for expressing needs.\",
+      udl: \"Supports Expression\",
+    },
+    {
+      name: \"Choice Cards\",
+      desc: \"Provides visual options for responses.\",
+      udl: \"Supports Engagement & Expression\",
+    },
+  ],
+  Organization: [
+    {
+      name: \"Checklist\",
+      desc: \"Breaks tasks into manageable steps.\",
+      udl: \"Supports Executive Function\",
+    },
+    {
+      name: \"Color-Coded Folders\",
+      desc: \"Organizes materials by subject or task.\",
+      udl: \"Supports Engagement\",
+    },
+  ],
+  Behavior: [
+    {
+      name: \"Visual Schedule\",
+      desc: \"Displays daily routine to reduce anxiety.\",
+      udl: \"Supports Engagement\",
+    },
+    {
+      name: \"Token Board\",
+      desc: \"Reinforces positive behaviors.\",
+      udl: \"Supports Engagement & Motivation\",
+    },
+  ],
+};
+
+export default function App() {
+  const [selectedCats, setSelectedCats] = useState([]);
+  const [selectedTools, setSelectedTools] = useState([]);
+
+  const toggleCategory = (cat) => {
+    setSelectedCats((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
+    );
+  };
+
+  const toggleTool = (tool) => {
+    setSelectedTools((prev) =>
+      prev.includes(tool) ? prev.filter((t) => t !== tool) : [...prev, tool]
+    );
+  };
+
+  const generateEmail = () => {
+    if (selectedTools.length === 0) {
+      return \"Select at least one category and tool to generate an implementation email.\";
+    }
+
+    return `Subject: Student Support Plan – Low-Tech Assistive Technology\
+\
+Hello Team,\
+\
+Based on identified student needs in the following areas: ${selectedCats.join(\", \")}, we recommend the use of targeted low-tech assistive technology supports.\
+\
+Recommended Tools:\
+${selectedTools.map((t) => `• ${t}`).join(\"\
+\")}\
+\
+Implementation Plan:\
+• Explicitly introduce and model each tool\
+• Provide guided practice opportunities during instruction\
+• Embed tool use within daily routines\
+• Monitor student progress and engagement\
+• Adjust supports as needed based on effectiveness\
+\
+UDL Alignment:\
+These supports align with Universal Design for Learning (UDL) by providing multiple means of representation, action & expression, and engagement.\
+\
+Please reach out with any questions or if additional support is needed for implementation.\
+\
+Thank you,\
+[Your Name]`;
+  };
+
+  return (
+    <div className=\"p-4 grid gap-4 max-w-3xl mx-auto\">
+      <h1 className=\"text-2xl font-bold\">Low-Tech AT Matcher</h1>
+
+      <Card>
+        <CardContent className=\"p-4\">
+          <h2 className=\"font-semibold\">1. Select Student Need</h2>
+          <div className=\"flex flex-wrap gap-2 mt-2\">
+            {categories.map((cat) => (
+              <Button
+                key={cat}
+                variant={selectedCats.includes(cat) ? \"default\" : \"outline\"}
+                onClick={() => toggleCategory(cat)}
+              >
+                {cat}
+              </Button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {selectedCats.map((cat) => (
+        <Card key={cat}>
+          <CardContent className=\"p-4\">
+            <h2 className=\"font-semibold\">{cat} Tools</h2>
+            {tools[cat].map((tool, idx) => (
+              <div key={idx} className=\"mt-2 border p-2 rounded-xl\">
+                <label className=\"flex items-start gap-2\">
+                  <input
+                    type=\"checkbox\"
+                    checked={selectedTools.includes(tool.name)}
+                    onChange={() => toggleTool(tool.name)}
+                  />
+                  <div>
+                    <p className=\"font-bold\">{tool.name}</p>
+                    <p className=\"text-sm\">{tool.desc}</p>
+                    <p className=\"text-xs text-gray-500\">UDL Alignment: {tool.udl}</p>
+                  </div>
+                </label>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ))}
+
+      <Card>
+        <CardContent className=\"p-4\">
+          <h2 className=\"font-semibold\">Accessibility Checklist</h2>
+          <ul className=\"list-disc pl-5 text-sm mt-2\">
+            <li>Tool is usable independently or with minimal support</li>
+            <li>Provides multiple means of representation or expression</li>
+            <li>Reduces barriers without stigmatizing student</li>
+            <li>Flexible and adaptable to different environments</li>
+          </ul>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className=\"p-4\">
+          <h2 className=\"font-semibold\">Email-Ready Implementation
